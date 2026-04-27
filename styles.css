@@ -1,0 +1,1232 @@
+/*
+  styles.css
+  EN: Global styles for the restaurant website (colors, layout, components, responsive rules).
+  AR: أنماط CSS العامة للموقع (الألوان، التخطيط، المكوّنات، وقواعد الاستجابة).
+
+  Safe edits (EN/AR):
+  - Colors, shadows, border radius, container width: SAFE to change in :root variables.
+  - AR: الألوان/الظلال/نصف القطر/عرض الحاوية: آمن تعديلها من متغيرات :root.
+
+  Effects (EN/AR):
+  - Changing --brand / --brand-2 updates primary and accent colors across buttons, highlights, and links.
+  - AR: تغيير --brand / --brand-2 يغير ألوان الأزرار والروابط والعناصر البارزة في الموقع بالكامل.
+*/
+
+/* EN: Design tokens (CSS variables) used throughout the UI. */
+/* AR: متغيرات التصميم (CSS Variables) المستخدمة في كل الواجهة. */
+:root {
+  color-scheme: light;
+
+  /* EN: Background palette. AR: ألوان الخلفيات. */
+  --bg: #fff7ef;
+  --surface: #ffffff;
+  --surface-2: #fff1e4;
+
+  /* EN: Text colors. AR: ألوان النصوص. */
+  --text: #1f1a16;
+  --muted: #6b5e55;
+
+  /* EN: Brand colors (primary + accent). AR: ألوان الهوية (أساسي + ثانوي). */
+  --brand: #e4572e;
+  --brand-2: #2d936c;
+
+  /* EN: Focus ring color (accessibility). AR: لون إطار التركيز (إتاحة). */
+  --ring: rgba(228, 87, 46, 0.35);
+
+  /* EN: Borders and shadows. AR: الحدود والظلال. */
+  --outline: rgba(31, 26, 22, 0.12);
+  --shadow: 0 18px 50px rgba(31, 26, 22, 0.12);
+  --shadow-2: 0 12px 30px rgba(31, 26, 22, 0.08);
+
+  /* EN: Rounding and layout width. AR: الاستدارة وعرض التخطيط. */
+  --radius: 18px;
+  --container: 1120px;
+}
+
+/* EN: Minimal reset for consistent sizing. AR: تصفير بسيط لتوحيد القياسات. */
+* {
+  box-sizing: border-box;
+}
+
+/* EN: Smooth anchor scrolling. AR: تمرير سلس عند الانتقال بين الأقسام. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* EN: Global typography and background gradients (warm restaurant theme). */
+/* AR: خط عام وخلفية بتدرجات دافئة مناسبة للمطاعم. */
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji",
+    "Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 15% 0%, rgba(228, 87, 46, 0.12), transparent 55%),
+    radial-gradient(900px 520px at 95% 25%, rgba(45, 147, 108, 0.12), transparent 55%), var(--bg);
+  line-height: 1.55;
+  transition: opacity 180ms ease;
+}
+
+/* EN: Short fade during language switch animation. AR: تلاشي بسيط أثناء تبديل اللغة. */
+html.is-lang-switching body {
+  opacity: 0;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.container {
+  width: min(var(--container), calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.section {
+  padding: 74px 0;
+  scroll-margin-top: 90px;
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 760px;
+}
+
+.section-head {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--brand);
+  margin: 0;
+}
+
+.kicker::before {
+  content: "";
+  width: 18px;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand), rgba(228, 87, 46, 0.3));
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: -999px;
+  inset-block-start: 10px;
+  background: var(--surface);
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  padding: 10px 14px;
+  z-index: 1000;
+}
+
+.skip-link:focus {
+  inset-inline-start: 12px;
+}
+
+/* EN: Sticky top header with blur (modern glass effect). */
+/* AR: هيدر علوي ثابت مع ضبابية (تأثير زجاجي حديث). */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 247, 239, 0.72);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(31, 26, 22, 0.08);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 200px;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--brand), rgba(228, 87, 46, 0.6));
+  color: #fff;
+  font-weight: 900;
+  box-shadow: 0 12px 22px rgba(228, 87, 46, 0.18);
+}
+
+.brand-name {
+  font-weight: 900;
+}
+
+/* EN: Primary navigation links. AR: روابط التنقل الرئيسية. */
+.nav {
+  display: flex;
+  gap: 18px;
+  margin-inline-start: auto;
+  align-items: center;
+}
+
+.nav__link {
+  padding: 10px 10px;
+  border-radius: 12px;
+  color: var(--muted);
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.nav__link:hover {
+  background: rgba(31, 26, 22, 0.06);
+  color: var(--text);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* EN: Language toggle UI (EN/AR). AR: واجهة تبديل اللغة (إنجليزي/عربي). */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(31, 26, 22, 0.12);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: var(--shadow-2);
+}
+
+.lang-toggle__btn {
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-weight: 900;
+  color: var(--muted);
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.lang-toggle__btn:hover {
+  background: rgba(31, 26, 22, 0.06);
+  color: var(--text);
+}
+
+.lang-toggle__btn.is-active {
+  background: rgba(31, 26, 22, 0.1);
+  color: var(--text);
+}
+
+.nav-toggle {
+  display: none;
+  border: 1px solid rgba(31, 26, 22, 0.12);
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 14px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.nav-toggle__bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 999px;
+}
+
+.nav-toggle__bar + .nav-toggle__bar {
+  margin-top: 4px;
+}
+
+/* EN: Button system used across the site. AR: نظام الأزرار المستخدم في كل الموقع. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  font-weight: 800;
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
+  cursor: pointer;
+}
+
+.btn:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.lang-toggle__btn:focus-visible,
+.nav-toggle:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 14px 32px rgba(228, 87, 46, 0.22);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 16px 40px rgba(228, 87, 46, 0.28);
+}
+
+.btn-accent {
+  background: var(--brand-2);
+  color: #fff;
+  box-shadow: 0 14px 32px rgba(45, 147, 108, 0.18);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(31, 26, 22, 0.12);
+  color: var(--text);
+  box-shadow: var(--shadow-2);
+}
+
+.btn-small {
+  padding: 10px 12px;
+  font-weight: 800;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.badge {
+  margin-inline-start: 6px;
+  min-width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(31, 26, 22, 0.08);
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+/* EN: Hero section layout + typography. AR: تخطيط قسم الهيرو + الخطوط. */
+.hero {
+  padding-top: 54px;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 28px;
+  align-items: center;
+  grid-template-columns: 1.05fr 0.95fr;
+}
+
+.hero-title {
+  font-size: clamp(2.15rem, 4vw, 3.3rem);
+  line-height: 1.05;
+  margin-top: 10px;
+}
+
+.hero-subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1.06rem;
+  max-width: 54ch;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.hero-points {
+  margin: 18px 0 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.hero-points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-points li::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(45, 147, 108, 0.35);
+  box-shadow: 0 0 0 4px rgba(45, 147, 108, 0.12);
+}
+
+/* EN: Hero image collage with hover zoom. AR: صور الهيرو بشكل كولاج مع تكبير عند المرور. */
+.collage {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.collage__item {
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(31, 26, 22, 0.08);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.collage__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.01);
+  transition: transform 450ms ease;
+}
+
+.collage__item:hover img {
+  transform: scale(1.07);
+}
+
+.collage__item--a {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 10;
+}
+
+.collage__item--b,
+.collage__item--c {
+  aspect-ratio: 1 / 1;
+}
+
+/* EN: Feature cards section. AR: قسم كروت المميزات. */
+.feature-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.feature-card {
+  padding: 18px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(31, 26, 22, 0.08);
+  box-shadow: var(--shadow-2);
+}
+
+.feature-card h3 {
+  margin-bottom: 6px;
+}
+
+/* EN: Menu toolbar (search + category chips). AR: شريط أدوات القائمة (بحث + تصنيفات). */
+.menu-toolbar {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.search {
+  position: relative;
+  display: block;
+}
+
+.search input {
+  width: 100%;
+  border-radius: 16px;
+  padding-block: 14px;
+  padding-inline: 14px 44px;
+  border: 1px solid rgba(31, 26, 22, 0.12);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-2);
+}
+
+.search__icon {
+  position: absolute;
+  inset-inline-end: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(31, 26, 22, 0.55);
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 26, 22, 0.12);
+  background: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chip:hover {
+  transform: translateY(-1px);
+}
+
+.chip.is-active {
+  background: rgba(228, 87, 46, 0.12);
+  border-color: rgba(228, 87, 46, 0.28);
+}
+
+.chip .chip-count {
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(31, 26, 22, 0.08);
+  color: rgba(31, 26, 22, 0.75);
+}
+
+/* EN: Menu grid and cards. AR: شبكة القائمة وبطاقات العناصر. */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.menu-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid rgba(31, 26, 22, 0.1);
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: var(--shadow-2);
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100%;
+}
+
+.menu-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, rgba(228, 87, 46, 0.15), rgba(45, 147, 108, 0.1));
+  overflow: hidden;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.menu-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.02);
+  transition: transform 420ms ease;
+}
+
+.menu-card:hover .menu-card__media img {
+  transform: scale(1.1);
+}
+
+.menu-card__badge {
+  position: absolute;
+  inset-inline-start: 12px;
+  top: 12px;
+  border-radius: 999px;
+  padding: 6px 10px;
+  background: rgba(31, 26, 22, 0.68);
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.78rem;
+  backdrop-filter: blur(8px);
+}
+
+.menu-card__body {
+  padding: 14px 14px 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.menu-card__top {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.menu-card__title {
+  font-size: 1.05rem;
+}
+
+.price {
+  font-weight: 900;
+  color: var(--brand);
+  white-space: nowrap;
+}
+
+.menu-card__desc {
+  margin: 0;
+  color: var(--muted);
+}
+
+.menu-card__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.btn-mini {
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 26, 22, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.btn-mini:hover {
+  transform: translateY(-1px);
+}
+
+.btn-mini.primary {
+  background: rgba(228, 87, 46, 0.12);
+  border-color: rgba(228, 87, 46, 0.28);
+}
+
+.empty {
+  border: 1px dashed rgba(31, 26, 22, 0.2);
+  border-radius: var(--radius);
+  padding: 18px;
+  color: var(--muted);
+}
+
+/* EN: Locations / branches cards + maps. AR: بطاقات الفروع + الخرائط. */
+.locations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.location-card {
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(31, 26, 22, 0.1);
+  box-shadow: var(--shadow-2);
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.location-meta {
+  display: grid;
+  gap: 6px;
+}
+
+.location-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.map-shell {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(31, 26, 22, 0.1);
+  background: rgba(31, 26, 22, 0.06);
+}
+
+.map-shell iframe {
+  width: 100%;
+  height: 220px;
+  border: 0;
+  display: block;
+}
+
+/* EN: Contact + complaints section (info card + form card). */
+/* AR: قسم التواصل والشكاوى (بطاقة معلومات + بطاقة النموذج). */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 14px;
+}
+
+.contact-card,
+.form-card {
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(31, 26, 22, 0.1);
+  box-shadow: var(--shadow-2);
+  padding: 16px;
+}
+
+.contact-list {
+  margin: 14px 0 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 12px;
+}
+
+.contact-list li {
+  display: grid;
+  gap: 4px;
+}
+
+.link {
+  color: var(--brand);
+  font-weight: 900;
+}
+
+.notice {
+  margin-top: 14px;
+  border-radius: 14px;
+  background: rgba(228, 87, 46, 0.08);
+  border: 1px solid rgba(228, 87, 46, 0.18);
+  padding: 12px;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field span {
+  font-weight: 800;
+  color: rgba(31, 26, 22, 0.85);
+}
+
+.field input,
+.field textarea,
+.field select {
+  border-radius: 14px;
+  padding: 12px;
+  border: 1px solid rgba(31, 26, 22, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fine-print {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.form-status {
+  min-height: 22px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.site-footer {
+  border-top: 1px solid rgba(31, 26, 22, 0.08);
+  padding: 28px 0 16px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--brand), rgba(228, 87, 46, 0.6));
+  color: #fff;
+  font-weight: 900;
+}
+
+.footer-links {
+  display: flex;
+  gap: 10px;
+}
+
+.social {
+  width: 42px;
+  height: 42px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(31, 26, 22, 0.12);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-2);
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.social:hover {
+  transform: translateY(-1px);
+  background: rgba(228, 87, 46, 0.08);
+}
+
+.footer-bottom {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* EN: Floating WhatsApp contact button (always visible). */
+/* AR: زر واتساب عائم للتواصل (ظاهر دائمًا). */
+.wa-fab {
+  position: fixed;
+  inset-inline-end: 18px;
+  inset-block-end: 18px;
+  width: 54px;
+  height: 54px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--brand-2);
+  color: #fff;
+  box-shadow: 0 18px 40px rgba(45, 147, 108, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  z-index: 80;
+}
+
+.wa-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 46px rgba(45, 147, 108, 0.34);
+}
+
+/* EN: Toast notifications (used for cart and status hints). */
+/* AR: إشعارات Toast (تستخدم للسلة والتنبيهات). */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  background: rgba(31, 26, 22, 0.88);
+  color: #fff;
+  padding: 10px 12px;
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  max-width: min(560px, calc(100% - 30px));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+  z-index: 90;
+}
+
+.toast.is-showing {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-6px);
+}
+
+/* EN: <dialog> component styling (item details + cart). */
+/* AR: تنسيق عنصر <dialog> (تفاصيل العنصر + السلة). */
+.dialog {
+  width: min(920px, calc(100% - 26px));
+  border: 0;
+  border-radius: 22px;
+  padding: 0;
+  background: transparent;
+}
+
+.dialog:not([open]) {
+  display: none;
+}
+
+.dialog[open] {
+  display: block;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  z-index: 120;
+  max-height: calc(100vh - 26px);
+  overflow: auto;
+}
+
+html.has-dialog,
+html.has-dialog body {
+  overflow: hidden;
+}
+
+html.has-dialog body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 26, 22, 0.55);
+  backdrop-filter: blur(6px);
+  z-index: 110;
+}
+
+.dialog::backdrop {
+  background: rgba(31, 26, 22, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.dialog__panel {
+  position: relative;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 22px;
+  border: 1px solid rgba(31, 26, 22, 0.12);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.dialog__panel--wide {
+  width: min(980px, 100%);
+}
+
+.dialog__close {
+  position: absolute;
+  inset-inline-end: 12px;
+  inset-block-start: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 26, 22, 0.12);
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+.dialog__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+
+.dialog-media {
+  background: rgba(31, 26, 22, 0.05);
+  min-height: 320px;
+}
+
+.dialog-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dialog-content {
+  padding: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.dialog-content h3 {
+  font-size: 1.35rem;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* EN: Cart layout inside the cart dialog. AR: تخطيط السلة داخل نافذة السلة. */
+.cart {
+  padding: 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.cart__head {
+  display: grid;
+  gap: 4px;
+}
+
+.cart__items {
+  display: grid;
+  gap: 10px;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 62px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1px solid rgba(31, 26, 22, 0.1);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.cart-item img {
+  width: 62px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid rgba(31, 26, 22, 0.1);
+}
+
+.cart-item__meta {
+  display: grid;
+  gap: 2px;
+}
+
+.cart-item__title {
+  font-weight: 900;
+}
+
+.qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 26, 22, 0.12);
+  padding: 6px 8px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.qty button {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 26, 22, 0.12);
+  background: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  font-weight: 900;
+}
+
+.qty .qty-value {
+  min-width: 22px;
+  text-align: center;
+  font-weight: 900;
+}
+
+.cart__summary {
+  border-top: 1px solid rgba(31, 26, 22, 0.1);
+  padding-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+.cart__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cart__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.noscript {
+  padding: 12px 16px;
+  margin: 0;
+  background: rgba(31, 26, 22, 0.92);
+  color: #fff;
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* EN: "Reveal on scroll" animation (activated by JS adding .is-visible). */
+/* AR: حركة الظهور عند التمرير (تعمل عند إضافة JS للـ .is-visible). */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 650ms ease, transform 650ms ease;
+  will-change: transform, opacity;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* EN: Tablet breakpoint (<= 980px). AR: نقطة توقف للتابلت (<= 980px). */
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .locations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dialog__body {
+    grid-template-columns: 1fr;
+  }
+
+  .dialog-media {
+    min-height: 240px;
+  }
+}
+
+/* EN: Mobile breakpoint (<= 760px). AR: نقطة توقف للموبايل (<= 760px). */
+@media (max-width: 760px) {
+  .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .nav {
+    position: fixed;
+    top: 70px;
+    inset-inline: 14px;
+    border-radius: 18px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(31, 26, 22, 0.12);
+    box-shadow: var(--shadow);
+    transform: translateY(-10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease, transform 180ms ease;
+    margin-inline-start: 0;
+    justify-content: space-around;
+  }
+
+  .site-header[data-nav-open="true"] .nav {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .header-actions .btn-primary {
+    display: none;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* EN: Accessibility: honor reduced motion preference by disabling transitions and smooth scrolling. */
+/* AR: إتاحة: احترام تفضيل تقليل الحركة بإلغاء الانتقالات والتمرير السلس. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    transition: none !important;
+  }
+
+  .btn,
+  .chip,
+  .menu-card__media img,
+  .collage__item img,
+  .toast,
+  .reveal,
+  .nav {
+    transition: none !important;
+  }
+
+  .btn:hover,
+  .chip:hover,
+  .wa-fab:hover {
+    transform: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

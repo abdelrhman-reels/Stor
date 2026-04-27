@@ -1,0 +1,580 @@
+<!doctype html>
+<!--
+  index.html
+  EN: Single-page restaurant website structure (sections + semantic HTML). Interactive behavior is in app.js.
+  AR: هيكل صفحة المطعم (الأقسام + HTML دلالي). التفاعل موجود في app.js.
+
+  Notes (EN/AR):
+  - Many texts/labels are controlled by translations in app.js (data-i18n / data-i18n-attr).
+  - AR: كثير من النصوص تُدار عبر الترجمة في app.js (data-i18n / data-i18n-attr).
+  - If you change visible text here, also update the matching I18N keys in app.js, otherwise JS will overwrite it.
+  - AR: إذا غيّرت نصًا هنا، حدّث المفتاح المقابل في I18N داخل app.js وإلا سيستبدله JavaScript.
+-->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- EN: SEO description (JS can overwrite it per language via I18N). -->
+    <!-- AR: وصف SEO (قد يتم استبداله حسب اللغة عبر I18N في JavaScript). -->
+    <meta
+      name="description"
+      content="Explore our menu, discover locations with Google Maps, and send feedback or complaints by email or WhatsApp."
+    />
+    <!-- EN: Mobile browser theme color (safe to change; should match brand). -->
+    <!-- AR: لون شريط المتصفح على الجوال (آمن التغيير ويفضل مطابقته للهوية). -->
+    <meta name="theme-color" content="#e4572e" />
+    <meta name="robots" content="index,follow" />
+
+    <!-- EN: Social sharing previews (Open Graph / Twitter). Safe to update image/title/description. -->
+    <!-- AR: معاينة المشاركة على السوشيال (Open Graph / Twitter). آمن تعديل الصورة/العنوان/الوصف. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Saffron &amp; Stone — Restaurant Menu" />
+    <meta
+      property="og:description"
+      content="Interactive menu with categories, cart, WhatsApp checkout, branches with maps, and a contact & complaints form."
+    />
+    <meta
+      property="og:image"
+      content="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <!-- EN: Favicon (safe to replace). AR: أيقونة الموقع (آمن استبدالها). -->
+    <link rel="icon" href="favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+
+    <title>Saffron &amp; Stone | Restaurant Menu</title>
+
+    <!--
+      EN: Structured data for search engines (Schema.org Restaurant). Safe to edit business info.
+      AR: بيانات منظمة لمحركات البحث (Schema.org Restaurant). آمن تعديل معلومات النشاط.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Saffron & Stone",
+        "image": [
+          "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80"
+        ],
+        "servesCuisine": ["Modern", "Comfort Food"],
+        "priceRange": "$$",
+        "telephone": "+1-555-013-2045",
+        "email": "hello@saffronandstone.com",
+        "acceptsReservations": "True"
+      }
+    </script>
+  </head>
+
+  <body>
+    <!-- EN: Accessibility: skip link for keyboard/screen readers. AR: تخطي للمحتوى (إتاحة). -->
+    <a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to content</a>
+
+    <!-- EN: Sticky header: brand + navigation + language toggle + cart. -->
+    <!-- AR: هيدر ثابت: الشعار + التنقل + تبديل اللغة + السلة. -->
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <!-- EN: Brand link (text/label translated via I18N). AR: رابط الشعار (مترجم عبر I18N). -->
+        <a class="brand" href="#home" aria-label="Saffron and Stone (Home)" data-i18n-attr="aria-label:a11y.brandHome">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-name" data-i18n="site.brandName">Saffron &amp; Stone</span>
+        </a>
+
+        <!-- EN: Mobile nav toggle (data-action is handled in app.js). AR: زر قائمة الموبايل (يتم التعامل معه في app.js). -->
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-label="Open menu"
+          data-i18n-attr="aria-label:a11y.openMenu"
+          aria-expanded="false"
+          aria-controls="primaryNav"
+          data-action="toggle-nav"
+        >
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+        </button>
+
+        <!-- EN: Primary navigation. AR: التنقل الرئيسي. -->
+        <nav class="nav" id="primaryNav" aria-label="Primary" data-i18n-attr="aria-label:a11y.primaryNav">
+          <a class="nav__link" href="#home" data-i18n="nav.home">Home</a>
+          <a class="nav__link" href="#menu" data-i18n="nav.menu">Menu</a>
+          <a class="nav__link" href="#locations" data-i18n="nav.locations">Locations</a>
+          <a class="nav__link" href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <!--
+            EN: Language switch buttons.
+            AR: أزرار تبديل اللغة.
+            Important: data-action="set-lang" and data-lang="en/ar" must match app.js logic.
+            مهم: data-action="set-lang" و data-lang="en/ar" يجب أن يطابقا منطق app.js.
+          -->
+          <div class="lang-toggle" role="group" aria-label="Language" data-i18n-attr="aria-label:header.language">
+            <button class="lang-toggle__btn is-active" type="button" data-action="set-lang" data-lang="en" aria-pressed="true">
+              EN
+            </button>
+            <button class="lang-toggle__btn" type="button" data-action="set-lang" data-lang="ar" aria-pressed="false">
+              AR
+            </button>
+          </div>
+
+          <!-- EN: Cart open button (badge is updated in app.js). AR: زر فتح السلة (الرقم يتم تحديثه في app.js). -->
+          <button class="btn btn-ghost btn-small" type="button" data-action="open-cart">
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M6 6h15l-1.5 9h-12z" stroke-linejoin="round" />
+                <path d="M6 6l-2-3H1" stroke-linecap="round" />
+                <path d="M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
+                <path d="M18 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />
+              </svg>
+            </span>
+            <span data-i18n="header.cart">Cart</span>
+            <span class="badge" id="cartBadge" aria-label="Cart items" data-i18n-attr="aria-label:a11y.cartItems">0</span>
+          </button>
+          <a class="btn btn-primary btn-small" href="#menu" data-i18n="header.viewMenu">View Menu</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- EN: HOME / HERO section. AR: قسم الرئيسية / الهيرو. -->
+      <section class="section hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <p class="kicker" data-i18n="hero.kicker">Modern comfort food • Fresh daily</p>
+            <h1 class="hero-title" data-i18n="hero.title">Warm plates. Bright flavors. Zero fuss.</h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              Browse our interactive menu, build your order, and send it in one tap via WhatsApp. Prefer email? Use our
+              contact &amp; complaints form anytime.
+            </p>
+
+            <!--
+              EN: CTA buttons:
+              - View Menu: scrolls to Menu section
+              - Order Now: opens Cart dialog (app.js)
+              - Contact Us: scrolls to Contact section
+              AR: أزرار الدعوة لاتخاذ إجراء:
+              - عرض القائمة: ينتقل إلى قسم القائمة
+              - اطلب الآن: يفتح نافذة السلة (app.js)
+              - تواصل معنا: ينتقل إلى قسم التواصل
+            -->
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#menu" data-i18n="hero.cta.viewMenu">View Menu</a>
+              <button class="btn btn-accent" type="button" data-action="order-now" data-i18n="hero.cta.orderNow">
+                Order Now
+              </button>
+              <a class="btn btn-ghost" href="#contact" data-i18n="hero.cta.contactUs">Contact Us</a>
+            </div>
+
+            <ul class="hero-points" aria-label="Highlights" data-i18n-attr="aria-label:hero.highlightsLabel">
+              <li data-i18n="hero.points.pickup">Fast pickup &amp; delivery</li>
+              <li data-i18n="hero.points.specials">Seasonal specials every week</li>
+              <li data-i18n="hero.points.support">Friendly support for feedback</li>
+            </ul>
+          </div>
+
+          <!--
+            EN: Hero images.
+            - Safe to change `src` to your own high-quality images (recommended same aspect ratio).
+            - Alt texts are translated via data-i18n-attr; update I18N keys in app.js for EN/AR.
+            AR: صور الهيرو.
+            - آمن تغيير `src` لصورك (يفضل نفس النسبة).
+            - نصوص alt تُدار عبر data-i18n-attr؛ حدّث مفاتيح I18N في app.js للغتين.
+          -->
+          <div class="hero-media reveal" aria-label="Food gallery" data-i18n-attr="aria-label:hero.galleryLabel">
+            <div class="collage">
+              <figure class="collage__item collage__item--a">
+                <img
+                  src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80"
+                  width="900"
+                  height="700"
+                  alt="Juicy burger with fries"
+                  data-i18n-attr="alt:hero.galleryAlt1"
+                  loading="eager"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="collage__item collage__item--b">
+                <img
+                  src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80"
+                  width="900"
+                  height="700"
+                  alt="A warm table of shared dishes"
+                  data-i18n-attr="alt:hero.galleryAlt2"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+              <figure class="collage__item collage__item--c">
+                <img
+                  src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=900&q=80"
+                  width="900"
+                  height="700"
+                  alt="Fresh salad bowl with colorful ingredients"
+                  data-i18n-attr="alt:hero.galleryAlt3"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EN: Features section (3 cards). AR: قسم المميزات (3 بطاقات). -->
+      <section class="section" aria-label="Brand features">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 data-i18n="features.title">Made for cravings and comfort</h2>
+            <p class="muted" data-i18n="features.subtitle">
+              A clean, minimal design with warm tones—built for speed, accessibility, and easy content edits later.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card reveal">
+              <h3 data-i18n="features.cards.menu.title">Interactive menu</h3>
+              <p class="muted" data-i18n="features.cards.menu.desc">
+                Filter by category, search instantly, and add items to your cart.
+              </p>
+            </article>
+            <article class="feature-card reveal">
+              <h3 data-i18n="features.cards.order.title">Order in one tap</h3>
+              <p class="muted" data-i18n="features.cards.order.desc">
+                Checkout via WhatsApp with a pre-filled message (works on mobile &amp; desktop).
+              </p>
+            </article>
+            <article class="feature-card reveal">
+              <h3 data-i18n="features.cards.locations.title">Locations &amp; maps</h3>
+              <p class="muted" data-i18n="features.cards.locations.desc">
+                Find the nearest branch, tap-to-call, and open Google Maps directions.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- EN: Menu section (search + category chips + grid). The grid content is generated in app.js. -->
+      <!-- AR: قسم القائمة (بحث + تصنيفات + شبكة). محتوى الشبكة يتم توليده في app.js. -->
+      <section class="section" id="menu" aria-label="Menu">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 data-i18n="menu.title">Menu</h2>
+            <p class="muted" data-i18n="menu.subtitle">Browse categories, search items, and build your order.</p>
+          </div>
+
+          <div class="menu-toolbar reveal">
+            <label class="search" for="menuSearch">
+              <span class="sr-only" data-i18n="menu.searchLabel">Search menu</span>
+              <input
+                id="menuSearch"
+                name="q"
+                inputmode="search"
+                autocomplete="off"
+                placeholder="Search (e.g., burger, chocolate, latte)…"
+                data-i18n-attr="placeholder:menu.searchPlaceholder"
+              />
+              <span class="search__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 21l-4.3-4.3" stroke-linecap="round" />
+                  <path
+                    d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </label>
+
+            <div
+              class="chip-row"
+              id="categoryChips"
+              aria-label="Menu categories"
+              data-i18n-attr="aria-label:menu.categoriesLabel"
+            ></div>
+          </div>
+
+          <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- EN: Locations section. Cards + maps are generated in app.js from SITE.branches. -->
+      <!-- AR: قسم الفروع. البطاقات والخرائط يتم توليدها في app.js من SITE.branches. -->
+      <section class="section" id="locations" aria-label="Branches and locations">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 data-i18n="locations.title">Branches &amp; Locations</h2>
+            <p class="muted" data-i18n="locations.subtitle">
+              Tap a phone number to call. Open maps for directions or view the embedded map.
+            </p>
+          </div>
+
+          <div class="locations-grid" id="locationsGrid"></div>
+        </div>
+      </section>
+
+      <!-- EN: Contact & complaints section. Form actions are handled in app.js (mailto + WhatsApp). -->
+      <!-- AR: قسم التواصل والشكاوى. معالجة النموذج في app.js (mailto + WhatsApp). -->
+      <section class="section" id="contact" aria-label="Contact and complaints">
+        <div class="container">
+          <div class="section-head reveal">
+            <h2 data-i18n="contact.title">Contact &amp; Complaints</h2>
+            <p class="muted" data-i18n="contact.subtitle">
+              Send feedback by email, or message us on WhatsApp—whichever is easier.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-card reveal">
+              <h3 data-i18n="contact.getInTouch">Get in touch</h3>
+              <ul class="contact-list">
+                <li>
+                  <span class="muted" data-i18n="contact.labels.email">Email</span>
+                  <!-- EN: This anchor is updated by app.js from SITE.email. Edit in app.js to keep consistent. -->
+                  <!-- AR: هذا الرابط يتم تحديثه من app.js عبر SITE.email. عدّل في app.js لضمان التوافق. -->
+                  <a class="link" id="siteEmail" href="mailto:hello@saffronandstone.com">hello@saffronandstone.com</a>
+                </li>
+                <li>
+                  <span class="muted" data-i18n="contact.labels.phone">Phone</span>
+                  <!-- EN: This anchor is updated by app.js from SITE.phoneDisplay/SITE.phoneE164. -->
+                  <!-- AR: هذا الرابط يتم تحديثه من app.js عبر SITE.phoneDisplay و SITE.phoneE164. -->
+                  <a class="link" id="sitePhone" href="tel:+201142635542">+20 1142635542</a>
+                </li>
+                <li>
+                  <span class="muted" data-i18n="contact.labels.whatsapp">WhatsApp</span>
+                  <!-- EN: WhatsApp chat link is generated by app.js (based on SITE.whatsappE164). -->
+                  <!-- AR: رابط واتساب يتم توليده في app.js (حسب SITE.whatsappE164). -->
+                  <a
+                    class="link"
+                    id="siteWhatsApp"
+                    href="https://wa.me/201142635542"
+                    target="_blank"
+                    rel="noopener"
+                    data-i18n="contact.chat"
+                  >
+                    Chat with us
+                  </a>
+                </li>
+              </ul>
+
+              <div class="notice">
+                <strong data-i18n="contact.tipLabel">Tip:</strong>
+                <span data-i18n="contact.tipText">
+                  You can edit menu items, branches, phone numbers, and links in
+                </span>
+                <code>app.js</code>.
+              </div>
+            </div>
+
+            <div class="form-card reveal">
+              <form id="contactForm" class="form" novalidate>
+                <div class="form-row">
+                  <label class="field">
+                    <span data-i18n="contact.form.name">Name</span>
+                    <input name="name" autocomplete="name" required />
+                  </label>
+                  <label class="field">
+                    <span data-i18n="contact.form.email">Email</span>
+                    <input name="email" type="email" autocomplete="email" required />
+                  </label>
+                </div>
+
+                <div class="form-row">
+                  <label class="field">
+                    <span data-i18n="contact.form.subject">Subject</span>
+                    <select name="subject" required>
+                      <option value="feedback" data-i18n="contact.subjects.feedback">Feedback</option>
+                      <option value="complaint" data-i18n="contact.subjects.complaint">Complaint</option>
+                      <option value="orderIssue" data-i18n="contact.subjects.orderIssue">Order Issue</option>
+                      <option value="catering" data-i18n="contact.subjects.catering">Catering</option>
+                      <option value="other" data-i18n="contact.subjects.other">Other</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span data-i18n="contact.form.phoneOptional">Phone (optional)</span>
+                    <input name="phone" inputmode="tel" autocomplete="tel" />
+                  </label>
+                </div>
+
+                <label class="field">
+                  <span data-i18n="contact.form.message">Message</span>
+                  <textarea
+                    name="message"
+                    rows="5"
+                    required
+                    placeholder="Tell us what happened and how we can help…"
+                    data-i18n-attr="placeholder:contact.form.messagePlaceholder"
+                  ></textarea>
+                </label>
+
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit" data-i18n="contact.form.sendEmail">Send Email</button>
+                  <button class="btn btn-accent" type="button" data-action="send-whatsapp" data-i18n="contact.form.sendWhatsApp">
+                    Send WhatsApp
+                  </button>
+                </div>
+
+                <p class="fine-print" data-i18n="contact.form.finePrint">
+                  Email sending opens your default mail app. WhatsApp opens a chat with a pre-filled message.
+                </p>
+
+                <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo" aria-hidden="true">S</div>
+          <div>
+            <strong data-i18n="site.brandName">Saffron &amp; Stone</strong>
+            <p class="muted" data-i18n="footer.tagline">Modern comfort food with warm vibes.</p>
+          </div>
+        </div>
+
+        <!--
+          EN: Social icons.
+          - The href values are set by app.js using SITE.social via the `data-social` attribute.
+          - To change links, edit SITE.social in app.js (recommended), not here.
+          AR: أيقونات السوشيال.
+          - الروابط تُضبط من app.js عبر SITE.social باستخدام `data-social`.
+          - لتغيير الروابط عدّل SITE.social في app.js (أفضل) وليس هنا.
+        -->
+        <div class="footer-links" aria-label="Social links">
+          <a class="social" data-social="facebook" href="#" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path
+                d="M22 12a10 10 0 1 0-11.6 9.9v-7h-2.1V12h2.1V9.8c0-2.1 1.2-3.3 3.2-3.3.9 0 1.9.2 1.9.2v2.1h-1.1c-1.1 0-1.4.7-1.4 1.4V12h2.4l-.4 2.9h-2v7A10 10 0 0 0 22 12Z"
+              />
+            </svg>
+          </a>
+          <a class="social" data-social="instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path
+                d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm10 2H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Z"
+              />
+              <path
+                d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"
+              />
+              <path d="M18 6.2a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" />
+            </svg>
+          </a>
+          <a class="social" data-social="tiktok" href="#" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path
+                d="M16.7 2c.3 2 1.8 3.7 3.8 3.9V9c-1.7-.1-3.3-.7-4.6-1.8v7.1c0 4.1-4.4 6.7-8.1 4.8C5 18 4 16.3 4 14.4c0-3.4 3.1-6 6.5-5.3v3.2c-.3-.1-.6-.1-.9-.1-2 .1-3.4 2.2-2.5 4 .9 1.7 3.6 1.6 4.4-.2.1-.3.1-.6.1-.9V2h3.1Z"
+              />
+            </svg>
+          </a>
+          <a class="social" data-social="whatsapp" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 2a9.7 9.7 0 0 0-9.7 9.7c0 1.7.4 3.3 1.2 4.8L2 22l5.7-1.5a9.6 9.6 0 0 0 4.3 1 9.7 9.7 0 0 0 0-19.5Zm0 17.6a7.9 7.9 0 0 1-4-1.1l-.3-.2-3.3.9.9-3.2-.2-.3a7.9 7.9 0 1 1 7 3.9Zm4.6-5.9c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.6.1l-.8.9c-.1.2-.3.2-.5.1a6.4 6.4 0 0 1-1.9-1.2 7 7 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.1-.3.2-.4 0-.1 0-.3-.1-.4l-.7-1.6c-.2-.4-.4-.4-.6-.4H8c-.2 0-.4.1-.5.3-.2.2-.7.7-.7 1.8s.7 2.1.8 2.3c.1.2 1.4 2.2 3.5 3.1 2.1.9 2.1.6 2.5.6.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1Z"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <!-- EN: This line is rewritten in app.js to show translated copyright + current year. -->
+        <!-- AR: هذا السطر يتم تحديثه في app.js لعرض الحقوق مترجمة مع سنة حالية. -->
+        <p class="muted" id="footerCopyright">© 2026 Saffron &amp; Stone. All rights reserved.</p>
+        <a class="link" href="#top" data-i18n="footer.backToTop">Back to top</a>
+      </div>
+    </footer>
+
+    <!-- EN: Floating WhatsApp button (data-action handled in app.js). AR: زر واتساب عائم (يُدار عبر app.js). -->
+    <a
+      class="wa-fab"
+      href="https://wa.me/201142635542"
+      target="_blank"
+      rel="noopener"
+      data-action="open-whatsapp"
+      aria-label="Chat on WhatsApp"
+      data-i18n-attr="aria-label:a11y.chatOnWhatsApp"
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+        <path
+          d="M12 2a9.7 9.7 0 0 0-9.7 9.7c0 1.7.4 3.3 1.2 4.8L2 22l5.7-1.5a9.6 9.6 0 0 0 4.3 1 9.7 9.7 0 0 0 0-19.5Zm0 17.6a7.9 7.9 0 0 1-4-1.1l-.3-.2-3.3.9.9-3.2-.2-.3a7.9 7.9 0 1 1 7 3.9Z"
+        />
+        <path
+          d="M16.6 13.7c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.6.1l-.8.9c-.1.2-.3.2-.5.1a6.4 6.4 0 0 1-1.9-1.2 7 7 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.1-.3.2-.4 0-.1 0-.3-.1-.4l-.7-1.6c-.2-.4-.4-.4-.6-.4H8c-.2 0-.4.1-.5.3-.2.2-.7.7-.7 1.8s.7 2.1.8 2.3c.1.2 1.4 2.2 3.5 3.1 2.1.9 2.1.6 2.5.6.4-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1Z"
+        />
+      </svg>
+    </a>
+
+    <!-- EN: Toast container (messages set in app.js). AR: حاوية Toast (الرسائل تُحدد في app.js). -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- EN: Item details dialog; contents are injected by app.js. AR: نافذة تفاصيل العنصر؛ المحتوى يُحقن عبر app.js. -->
+    <dialog class="dialog" id="itemDialog" aria-label="Menu item details" data-i18n-attr="aria-label:dialog.itemDetails">
+      <div class="dialog__panel">
+        <button
+          class="dialog__close"
+          type="button"
+          data-action="close-dialog"
+          aria-label="Close dialog"
+          data-i18n-attr="aria-label:a11y.closeDialog"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+        <div class="dialog__body" id="itemDialogBody"></div>
+      </div>
+    </dialog>
+
+    <!-- EN: Cart dialog; list items are injected by app.js. AR: نافذة السلة؛ العناصر تُحقن عبر app.js. -->
+    <dialog class="dialog" id="cartDialog" aria-label="Your cart" data-i18n-attr="aria-label:dialog.cartTitle">
+      <div class="dialog__panel dialog__panel--wide">
+        <button
+          class="dialog__close"
+          type="button"
+          data-action="close-dialog"
+          aria-label="Close cart"
+          data-i18n-attr="aria-label:a11y.closeCart"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+        <div class="cart">
+          <div class="cart__head">
+            <h3 data-i18n="cart.title">Your Order</h3>
+            <p class="muted" data-i18n="cart.subtitle">Review items and checkout via WhatsApp.</p>
+          </div>
+          <div class="cart__items" id="cartItems"></div>
+          <div class="cart__summary">
+            <div class="cart__row">
+              <span class="muted" data-i18n="cart.subtotal">Subtotal</span>
+              <strong id="cartSubtotal">$0.00</strong>
+            </div>
+            <div class="cart__row">
+              <span class="muted" data-i18n="cart.noteLabel">Note</span>
+              <span class="muted" data-i18n="cart.note">Tax &amp; delivery may apply.</span>
+            </div>
+            <div class="cart__actions">
+              <button class="btn btn-accent" type="button" data-action="checkout-whatsapp" data-i18n="cart.checkout">
+                Checkout on WhatsApp
+              </button>
+              <button class="btn btn-ghost" type="button" data-action="clear-cart" data-i18n="cart.clear">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- EN: Fallback message when JavaScript is disabled. AR: رسالة عند تعطيل JavaScript. -->
+    <noscript>
+      <div class="noscript">
+        <span data-i18n="noscript.message">
+          This page uses a small amount of JavaScript to power menu filters, cart, and WhatsApp checkout.
+        </span>
+      </div>
+    </noscript>
+
+    <!-- EN: Main script (defer so HTML loads first). AR: الملف الرئيسي (defer لتحميل HTML أولاً). -->
+    <script src="app.js" defer></script>
+  </body>
+</html>
